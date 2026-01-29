@@ -8,6 +8,7 @@ public class playerPhysicsMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float groundCheckDistance = 0.15f;
+    [SerializeField] private float groundAngleThreshHold = 50f;
     [SerializeField] private LayerMask groundLayer;
     
 
@@ -71,11 +72,20 @@ public class playerPhysicsMovement : MonoBehaviour
     }
 
     private void CheckGround(){
+    RaycastHit hit;
     Vector3 origin = col.bounds.center;
     float radius = col.radius * 0.95f;
     float castDist = (col.bounds.extents.y - radius) + groundCheckDistance;
-
-    isGrounded = Physics.SphereCast(origin, radius, Vector3.down, out _, castDist, groundLayer);
+    if(Physics.SphereCast(origin, radius, Vector3.down, out hit, castDist, groundLayer)){
+        if(Vector3.Angle(hit.normal, Vector3.up) <= groundAngleThreshHold){
+            isGrounded = true;
+        }else{
+            isGrounded = false;
+        }
+    }else{
+        isGrounded = false;
+    }
+    
     }
 
     private void BetterJumpFeel(){
