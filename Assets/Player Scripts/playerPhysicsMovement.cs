@@ -9,6 +9,7 @@ public class playerPhysicsMovement : MonoBehaviour
     [SerializeField] private float jumpForce = 5f;
     [SerializeField] private float groundCheckDistance = 0.15f;
     [SerializeField] private LayerMask groundLayer;
+    
 
     [Header("Making Gravity Feel Good")]
     [SerializeField] private float fallGravityMultiplier = 5f;   
@@ -16,82 +17,73 @@ public class playerPhysicsMovement : MonoBehaviour
     [SerializeField] private float riseGravityMultiplier = 2.2f; 
 
     private Rigidbody rb;
+    private CapsuleCollider col;
     private Vector2 moveInput;
+    
 
     private bool isGrounded;
     private bool jumpQueued;
     private bool jumpHeld;
 
-    void Awake()
-    {
+    void Awake(){
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
+        col = GetComponent<CapsuleCollider>();
     }
 
-    void Update()
-    {
+    void Update(){
         CheckGround();
-
-        if (jumpQueued && isGrounded)
-        {
+        if (jumpQueued && isGrounded){
             jumpQueued = false;
             Jump();
         }
     }
 
-    void FixedUpdate()
-    {
+    void FixedUpdate(){
         Move();
         BetterJumpFeel();
     }
 
-    public void OnMove(InputAction.CallbackContext context)
-    {
+    public void OnMove(InputAction.CallbackContext context){
         moveInput = context.ReadValue<Vector2>();
     }
 
-    public void OnJump(InputAction.CallbackContext context)
-    {
-        if (context.started)
-        {
+    public void OnJump(InputAction.CallbackContext context){
+        if (context.started){
             jumpQueued = true;
             jumpHeld = true;
         }
-        if (context.canceled)
-        {
+        if (context.canceled){
             jumpHeld = false;
         }
     }
 
-    private void Move()
-    {
+    private void Move(){
         Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
         Vector3 desired = move * moveSpeed;
 
         rb.linearVelocity = new Vector3(desired.x, rb.linearVelocity.y, desired.z);
     }
 
-    private void Jump()
-    {
+    private void Jump(){
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
     }
 
-    private void CheckGround()
-    {
-        Vector3 origin = transform.position + Vector3.up * 0.05f;
-        isGrounded = Physics.Raycast(origin, Vector3.down, groundCheckDistance + 0.05f, groundLayer);
+    private void CheckGround(){
+    Vector3 origin = col.bounds.center;
+    float radius = col.radius * 0.95f;
+    float castDist = (col.bounds.extents.y - radius) + groundCheckDistance;
+
+    isGrounded = Physics.SphereCast(origin, radius, Vector3.down, out _, castDist, groundLayer);
     }
 
-    private void BetterJumpFeel()
-    {
+    private void BetterJumpFeel(){
         float yVel = rb.linearVelocity.y;
-        if (yVel < 0f)
-        {
+        if (yVel < 0f){
             rb.AddForce(Physics.gravity * (fallGravityMultiplier - 1f), ForceMode.Acceleration);
         }
-        else if (yVel > 0f)
-        {
+        else if (yVel > 0f){
             float mult = jumpHeld ? riseGravityMultiplier : lowJumpMultiplier;
             rb.AddForce(Physics.gravity * (mult - 1f), ForceMode.Acceleration);
         }
