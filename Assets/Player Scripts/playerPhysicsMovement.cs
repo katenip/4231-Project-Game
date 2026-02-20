@@ -10,6 +10,7 @@ public class playerPhysicsMovement : MonoBehaviour
     [SerializeField] private float groundCheckDistance = 0.15f;
     [SerializeField] private float groundAngleThreshHold = 50f;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private float tpRange = 10f;
     
 
     [Header("Making Gravity Feel Good")]
@@ -20,6 +21,7 @@ public class playerPhysicsMovement : MonoBehaviour
     private Rigidbody rb;
     private CapsuleCollider col;
     private Vector2 moveInput;
+    private Camera playerCamera;
     
 
     private bool isGrounded;
@@ -30,13 +32,27 @@ public class playerPhysicsMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
         col = GetComponent<CapsuleCollider>();
+        playerCamera = Camera.main;
     }
 
     void Update(){
         CheckGround();
+        AdjustRange();
         if (jumpQueued && isGrounded){
             jumpQueued = false;
             Jump();
+        }
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            Teleport();
+        }
+        if (Mouse.current.rightButton.isPressed)
+        {
+            playerCamera.fieldOfView = 30f;
+        }
+        else
+        {
+            playerCamera.fieldOfView = 60f;
         }
     }
 
@@ -69,6 +85,35 @@ public class playerPhysicsMovement : MonoBehaviour
     private void Jump(){
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+    }
+
+    private void Teleport() {
+        RaycastHit hit;
+        Vector3 cameraForward = playerCamera.transform.forward;
+        cameraForward.Normalize();
+        Vector3 tpDest = rb.transform.position + cameraForward * tpRange;
+        if (Physics.Linecast(transform.position, tpDest, out hit, groundLayer))
+        {
+            rb.MovePosition(hit.point + hit.normal * 1f);
+        }
+        else
+        {
+            rb.MovePosition(tpDest);
+        }
+    }
+
+    private void AdjustRange()
+    {
+        Vector2 scrollDelta = Mouse.current.scroll.ReadValue();
+        tpRange += scrollDelta.y;
+        if (tpRange > 20f)
+        {
+            tpRange = 20f;
+        }
+        else if (tpRange < 10f)
+        {
+            tpRange = 10f;
+        }
     }
 
     private void CheckGround(){
