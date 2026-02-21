@@ -49,6 +49,7 @@ public class firstPersonCamera : MonoBehaviour
     transform.localPosition = currentOffset;
 }
 
+
     public void OnLook(InputAction.CallbackContext context){
         lookInput = context.ReadValue<Vector2>();
     }
