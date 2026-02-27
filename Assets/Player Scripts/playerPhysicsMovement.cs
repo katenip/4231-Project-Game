@@ -22,6 +22,8 @@ public class playerPhysicsMovement : MonoBehaviour
     private CapsuleCollider col;
     private Vector2 moveInput;
     private Camera playerCamera;
+    private orbBehavior orb;
+    private GameObject projection;
     
 
     private bool isGrounded;
@@ -33,6 +35,8 @@ public class playerPhysicsMovement : MonoBehaviour
         rb.freezeRotation = true;
         col = GetComponent<CapsuleCollider>();
         playerCamera = Camera.main;
+        orb = GetComponent<orbBehavior>();
+        projection = CreateProjection();
     }
 
     void Update(){
@@ -53,6 +57,15 @@ public class playerPhysicsMovement : MonoBehaviour
         else
         {
             playerCamera.fieldOfView = 60f;
+        }
+        if (orb.isVisible)
+        {
+            projection.SetActive(true);
+            UpdateProjection(projection);
+        }
+        else
+        {
+            projection.SetActive(false);
         }
     }
 
@@ -88,6 +101,10 @@ public class playerPhysicsMovement : MonoBehaviour
     }
 
     private void Teleport() {
+        if (!orb.isVisible)
+        { 
+            return; 
+        }
         RaycastHit hit;
         Vector3 cameraForward = playerCamera.transform.forward;
         cameraForward.Normalize();
@@ -104,6 +121,10 @@ public class playerPhysicsMovement : MonoBehaviour
 
     private void AdjustRange()
     {
+        if (!orb.isVisible)
+        {
+            return;
+        }
         Vector2 scrollDelta = Mouse.current.scroll.ReadValue();
         tpRange += scrollDelta.y;
         if (tpRange > 20f)
@@ -113,6 +134,54 @@ public class playerPhysicsMovement : MonoBehaviour
         else if (tpRange < 10f)
         {
             tpRange = 10f;
+        }
+    }
+
+    private GameObject CreateProjection()
+    {
+        RaycastHit hit;
+        Vector3 cameraForward = playerCamera.transform.forward;
+        cameraForward.Normalize();
+        Vector3 tpDest = rb.transform.position + cameraForward * tpRange;
+        GameObject projection = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Renderer rend = projection.GetComponent<Renderer>();
+        projection.transform.localScale = new Vector3(1.2f, 2.5f, 1.2f);
+        BoxCollider coll = projection.GetComponent<BoxCollider>();
+        if (coll != null)
+        {
+            Destroy(coll);
+        }
+        if (rend != null)
+        {
+            rend.material.color = Color.cyan;
+            Color color = rend.material.color;
+            color.a = 0.5f;
+            rend.material.color = color;
+        }
+        if (Physics.Linecast(transform.position, tpDest, out hit, groundLayer))
+        {
+            projection.transform.position = (hit.point + hit.normal * 1f);
+        }
+        else
+        {
+            projection.transform.position = tpDest;
+        }
+        return projection;
+    }
+
+    private void UpdateProjection(GameObject projection)
+    {
+        RaycastHit hit;
+        Vector3 cameraForward = playerCamera.transform.forward;
+        cameraForward.Normalize();
+        Vector3 tpDest = rb.transform.position + cameraForward * tpRange;
+        if (Physics.Linecast(transform.position, tpDest, out hit, groundLayer))
+        {
+            projection.transform.position = (hit.point + hit.normal * 1f);
+        }
+        else
+        {
+            projection.transform.position = tpDest;
         }
     }
 

@@ -9,14 +9,25 @@ public class orbBehavior : MonoBehaviour
     public Color lineColor = Color.cyan;
     public float lineDuration = 2f;
 
-    bool isVisible;
+    public bool isVisible;
 
     void Awake()
     {
         isVisible = (orb != null && orb.activeInHierarchy) || (arm != null && arm.activeInHierarchy);
     }
 
-    public void OnMiddleMouseToggle(InputAction.CallbackContext context)
+    void Update()
+    {
+        if (Mouse.current.middleButton.wasPressedThisFrame)
+        {
+            isVisible = !isVisible;
+
+            if (orb != null) orb.SetActive(isVisible);
+            if (arm != null) arm.SetActive(isVisible);
+        }
+    }
+
+    /* public void OnMiddleMousePerformed(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
 
@@ -24,7 +35,7 @@ public class orbBehavior : MonoBehaviour
 
         if (orb != null) orb.SetActive(isVisible);
         if (arm != null) arm.SetActive(isVisible);
-    }
+    } */
 
     public void OnLeftClickAction(InputAction.CallbackContext context)
     {

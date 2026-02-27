@@ -25,7 +25,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Orb Equip/Unequip",
+                    "name": "Orb",
                     "type": "Button",
                     "id": "852140f2-7766-474d-8707-702459ba45f3",
                     "expectedControlType": "",
@@ -285,7 +285,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Orb Equip/Unequip",
+                    "action": "Orb",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
