@@ -10,7 +10,10 @@ public class playerPhysicsMovement : MonoBehaviour
     [SerializeField] private float groundCheckDistance = 0.15f;
     [SerializeField] private float groundAngleThreshHold = 50f;
     [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private float tpRange = 10f;
+    [SerializeField] private float tpMaxRange = 20f;
+    [SerializeField] private float maxCharges = 3f;
+    [SerializeField] private float chargeCooldown = 3f;
+    [SerializeField] private float tpBuffer = 0.5f;
     
 
     [Header("Making Gravity Feel Good")]
@@ -25,10 +28,14 @@ public class playerPhysicsMovement : MonoBehaviour
     private orbBehavior orb;
     private GameObject projection;
     
-
+    
     private bool isGrounded;
     private bool jumpQueued;
     private bool jumpHeld;
+    private float tpRange = 10f;
+    private float actualCooldown = 3f;
+    private float actualCharges = 3f;
+    private float actualTpBuffer = 0f;
 
     void Awake(){
         rb = GetComponent<Rigidbody>();
@@ -46,9 +53,31 @@ public class playerPhysicsMovement : MonoBehaviour
             jumpQueued = false;
             Jump();
         }
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (actualCooldown > 0.0f && actualCharges < maxCharges)
+        {
+            actualCooldown -= Time.deltaTime;
+        }
+        if (actualTpBuffer > 0.0f)
+        {
+            actualTpBuffer -= Time.deltaTime;
+        }
+        if (actualCooldown <= 0.0f && actualCharges < maxCharges)
+        {
+            actualCooldown = chargeCooldown;
+            actualCharges++;
+            Debug.Log("Added Charge");
+
+        }
+        if (actualTpBuffer <= 0.0f)
+        {
+            fallGravityMultiplier = 5f;
+            moveSpeed = 8f;
+        }
+        if (Mouse.current.leftButton.wasPressedThisFrame && actualTpBuffer <= 0.0f)
         {
             Teleport();
+            fallGravityMultiplier = 1f;
+            moveSpeed = 2f;
         }
         if (Mouse.current.rightButton.isPressed)
         {
@@ -101,8 +130,9 @@ public class playerPhysicsMovement : MonoBehaviour
     }
 
     private void Teleport() {
-        if (!orb.isVisible)
-        { 
+        if (!orb.isVisible || actualCharges < 1)
+        {
+            Debug.Log("Not enough charges");
             return; 
         }
         RaycastHit hit;
@@ -117,6 +147,8 @@ public class playerPhysicsMovement : MonoBehaviour
         {
             rb.MovePosition(tpDest);
         }
+        actualCharges--;
+        actualTpBuffer = tpBuffer;
     }
 
     private void AdjustRange()
@@ -127,9 +159,9 @@ public class playerPhysicsMovement : MonoBehaviour
         }
         Vector2 scrollDelta = Mouse.current.scroll.ReadValue();
         tpRange += scrollDelta.y;
-        if (tpRange > 20f)
+        if (tpRange > tpMaxRange)
         {
-            tpRange = 20f;
+            tpRange = tpMaxRange;
         }
         else if (tpRange < 10f)
         {
