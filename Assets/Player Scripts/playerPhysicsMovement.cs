@@ -103,6 +103,15 @@ public class playerPhysicsMovement : MonoBehaviour
         BetterJumpFeel();
     }
 
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Pickup"))
+        {
+            other.gameObject.SetActive(false);
+        }
+        
+    }
+
     public void OnMove(InputAction.CallbackContext context){
         moveInput = context.ReadValue<Vector2>();
     }
