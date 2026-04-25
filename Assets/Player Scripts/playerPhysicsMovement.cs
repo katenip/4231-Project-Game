@@ -36,6 +36,8 @@ public class playerPhysicsMovement : MonoBehaviour
     private float actualCooldown = 3f;
     private float actualCharges = 3f;
     private float actualTpBuffer = 0f;
+    private float pickups = 0f;
+    private float tpFallMult = 1f;
 
     void Awake(){
         rb = GetComponent<Rigidbody>();
@@ -76,7 +78,7 @@ public class playerPhysicsMovement : MonoBehaviour
         if (Mouse.current.leftButton.wasPressedThisFrame && actualTpBuffer <= 0.0f)
         {
             Teleport();
-            fallGravityMultiplier = 1f;
+            fallGravityMultiplier = tpFallMult;
             moveSpeed = 2f;
         }
         if (Mouse.current.rightButton.isPressed)
@@ -107,7 +109,20 @@ public class playerPhysicsMovement : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Pickup"))
         {
+            pickups++;
             other.gameObject.SetActive(false);
+            switch (pickups)
+            {
+                case 1:
+                    tpMaxRange += 20;
+                    break;
+                case 2:
+                    maxCharges += 2;
+                    break;
+                case 3:
+                    tpFallMult = 0.1f;
+                    break;
+            }
         }
         
     }
