@@ -12,8 +12,6 @@ GameObject:
   - component: {fileID: 6606000839356370163}
   - component: {fileID: 6737747542116865069}
   - component: {fileID: 3524714908925602866}
-  - component: {fileID: 850589288179453968}
-  - component: {fileID: 3855432944622695982}
   m_Layer: 0
   m_Name: PS_IdleShards
   m_TagString: Untagged
@@ -5334,47 +5332,3 @@ ParticleSystemForceField:
         m_RotationOrder: 4
     m_MultiplyDragByParticleSize: 1
     m_MultiplyDragByParticleVelocity: 1
---- !u!114 &850589288179453968
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6681828708738060413}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cee52cbbc0b7af94c8063920450a1123, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParticleBridgeToOther
-  partner: {fileID: 0}
-  ps: {fileID: 6606000839356370163}
-  otherCenter: {fileID: 0}
-  lastLifePercent: 0.18
-  distanceStartsEarlierMultiplier: 0.01
-  maxPullWindow: 0.45
-  travelChance: 0.2
-  pullStrength: 2.5
-  maxTravelSpeed: 2.5
-  distanceSpeedMultiplier: 0.15
-  maxDistanceSpeedBoost: 3
-  keepSomeOriginalVelocity: 0.8
---- !u!114 &3855432944622695982
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6681828708738060413}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38fc3adf4ee32374e83ff1dc9d7ca6d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FollowParentSoft
-  target: {fileID: 0}
-  autoUseCurrentParent: 1
-  unparentOnAwake: 1
-  captureStartingLocalPosition: 1
-  targetLocalPosition: {x: 0, y: 0, z: 0}
-  followSpeed: 25
-  snapIfTooFar: 1
-  snapDistance: 1.5
