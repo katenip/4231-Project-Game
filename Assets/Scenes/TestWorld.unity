@@ -292,7 +292,7 @@ MonoBehaviour:
   maxCharges: 3
   chargeCooldown: 3
   tpBuffer: 0.5
-  endScreen: Youwin
+  endScreen: 2
   fallGravityMultiplier: 5
   lowJumpMultiplier: 4
   riseGravityMultiplier: 3
@@ -4765,6 +4765,10 @@ PrefabInstance:
     - target: {fileID: 8227766222578759739, guid: 19cee8593e258314ab1053b5f3d5b503, type: 3}
       propertyPath: m_Name
       value: victory
+      objectReference: {fileID: 0}
+    - target: {fileID: 8227766222578759739, guid: 19cee8593e258314ab1053b5f3d5b503, type: 3}
+      propertyPath: m_TagString
+      value: youwinn
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

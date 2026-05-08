@@ -15,7 +15,7 @@ public class playerPhysicsMovement : MonoBehaviour
     [SerializeField] private float maxCharges = 3f;
     [SerializeField] private float chargeCooldown = 3f;
     [SerializeField] private float tpBuffer = 0.5f;
-    [SerializeField] private string endScreen = "You win";
+    [SerializeField] private int endScreen = 2;
     
 
    
@@ -136,8 +136,7 @@ public class playerPhysicsMovement : MonoBehaviour
         }
          if (other.gameObject.CompareTag("youwinn"))
         {
-            pickups++;
-            other.gameObject.SetActive(false);
+            
             SceneManager.LoadScene(endScreen);
             
         }
