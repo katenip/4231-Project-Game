@@ -124,6 +124,14 @@ public class playerPhysicsMovement : MonoBehaviour
                     break;
             }
         }
+        if (other.gameObject.CompareTag("PickupOrb"))
+        {
+            pickups++;
+            other.gameObject.SetActive(false);
+            orb.hasOrb = true;
+            orb.activate();
+            
+        }
         
     }
 
