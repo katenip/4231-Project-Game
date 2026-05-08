@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody))]
 public class playerPhysicsMovement : MonoBehaviour
@@ -14,9 +15,10 @@ public class playerPhysicsMovement : MonoBehaviour
     [SerializeField] private float maxCharges = 3f;
     [SerializeField] private float chargeCooldown = 3f;
     [SerializeField] private float tpBuffer = 0.5f;
+    [SerializeField] private string endScreen = "You win";
     
 
-    [Header("Making Gravity Feel Good")]
+   
     [SerializeField] private float fallGravityMultiplier = 5f;   
     [SerializeField] private float lowJumpMultiplier = 3f;      
     [SerializeField] private float riseGravityMultiplier = 2.2f; 
@@ -132,6 +134,15 @@ public class playerPhysicsMovement : MonoBehaviour
             orb.activate();
             
         }
+         if (other.gameObject.CompareTag("youwinn"))
+        {
+            pickups++;
+            other.gameObject.SetActive(false);
+            SceneManager.LoadScene(endScreen);
+            
+        }
+
+       
         
     }
 

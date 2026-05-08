@@ -12,8 +12,8 @@ EditorBuildSettings:
     path: Assets/Scenes/TestWorld.unity
     guid: 98c876bcd38626b46ae743863788c942
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Youwin.unity
+    guid: 2051703aa7f8ff24ea41256ff7048422
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: cefe2696dad54924f9be7204bafdd63f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

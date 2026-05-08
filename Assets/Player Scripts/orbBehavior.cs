@@ -48,5 +48,6 @@ public class orbBehavior : MonoBehaviour
     {
         isVisible = true;
         if (orb != null) orb.SetActive(isVisible);
+        if (arm != null) arm.SetActive(isVisible);
     }
 }
