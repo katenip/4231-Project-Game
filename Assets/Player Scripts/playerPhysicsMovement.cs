@@ -16,9 +16,9 @@ public class playerPhysicsMovement : MonoBehaviour
     [SerializeField] private float chargeCooldown = 3f;
     [SerializeField] private float tpBuffer = 0.5f;
     [SerializeField] private int endScreen = 2;
-    
+    [SerializeField] private AudioSource audioSource;
 
-   
+
     [SerializeField] private float fallGravityMultiplier = 5f;   
     [SerializeField] private float lowJumpMultiplier = 3f;      
     [SerializeField] private float riseGravityMultiplier = 2.2f; 
@@ -29,8 +29,8 @@ public class playerPhysicsMovement : MonoBehaviour
     private Camera playerCamera;
     private orbBehavior orb;
     private GameObject projection;
-    
-    
+
+
     private bool isGrounded;
     private bool jumpQueued;
     private bool jumpHeld;
@@ -191,6 +191,7 @@ public class playerPhysicsMovement : MonoBehaviour
         }
         actualCharges--;
         actualTpBuffer = tpBuffer;
+        audioSource.Play();
     }
 
     private void AdjustRange()
